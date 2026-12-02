@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="我的音樂">
+<meta name="theme-color" content="#0e0d12">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>我的音樂</title>
+<style>
+:root{--bg:#0e0d12;--card:#19171f;--line:#2b2834;--ink:#f4f2f8;--dim:#9b97a8;--acc:#ff4d6a;--acc2:#ffb347;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(150px + env(safe-area-inset-bottom));overflow-x:clip}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;gap:10px;padding:14px 0 12px}
+header h1{font-size:22px;margin:0;font-weight:800}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center}
+.logo svg{width:18px;height:18px;fill:#fff}
+.vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;min-height:200px}
+.vid iframe,#yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ev{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:14px;text-align:center;padding:20px;pointer-events:none}
+.now{padding:14px 2px 0;display:flex;gap:10px;align-items:flex-start}
+.now>div{flex:1}
+.now .t{font-size:19px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.now .a{color:var(--dim);font-size:14px;margin-top:2px}
+.bar{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;margin-top:10px}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:4px;background:var(--line);border-radius:4px;margin:0;padding:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.ctl{display:flex;justify-content:space-between;align-items:center;padding:6px 4px 4px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ib{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;color:var(--ink)}
+.ib svg{width:24px;height:24px;fill:currentColor}
+.ib.off{color:var(--dim)}.ib.on{color:var(--acc)}
+.ib.play{width:64px;height:64px;background:var(--ink);color:var(--bg)}
+.ib.play svg{width:32px;height:32px}
+.ib.sm svg{width:22px;height:22px}
+.sec{margin-top:20px}
+h2{font-size:20px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.sbox{display:flex;gap:8px}
+.sbox input,.field{flex:1;width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px}
+.btn{background:var(--acc);color:#fff;border-radius:12px;padding:0 18px;min-height:46px;font-weight:700;white-space:nowrap}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.seg{display:inline-flex;background:var(--card);border-radius:999px;padding:3px;margin:12px 0 4px}
+.seg button{padding:8px 18px;border-radius:999px;color:var(--dim);font-size:15px;min-height:38px}
+.seg button.on{background:var(--ink);color:var(--bg);font-weight:700}
+ul.list{list-style:none;margin:10px 0 0;padding:0}
+.row{display:flex;align-items:center;gap:4px;padding:6px 0;border-radius:12px}
+.row.cur .rt b{color:var(--acc)}
+.rmain{flex:1;display:flex;align-items:center;gap:12px;text-align:left;min-height:56px}
+.th{width:56px;height:56px;flex:none;border-radius:8px;background:#222 center/cover}
+.th.wide{width:80px;height:45px}
+.th.round{border-radius:50%}
+.rt{display:flex;flex-direction:column;overflow:hidden}
+.rt b{font-weight:600;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rt small{color:var(--dim);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--dim);font-size:14px;margin-top:12px}
+.note b{color:var(--ink)}
+.note a{color:var(--acc2)}
+.note ol{margin:8px 0 0;padding-left:20px}
+.sub{color:var(--dim);font-size:14px;margin:4px 0 0}
+.pl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 0;min-height:64px}
+.pl .cv{width:56px;height:56px;border-radius:10px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#3a2f55,#1d1a26)}
+.pl .cv.fav{background:linear-gradient(135deg,var(--acc),#7a2bff)}
+.pl .cv svg{width:26px;height:26px;fill:#fff}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.mini{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));display:none;padding:0 10px}
+.mini.show{display:block}
+.mini>div{max-width:660px;margin:0 auto;background:#26222f;border-radius:14px;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 8px;box-shadow:0 8px 24px #0008}
+.mini .rmain{min-height:44px}
+.mini .th{width:40px;height:40px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0e0d12ee;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--dim);padding:8px 0 6px;min-height:58px}
+nav button svg{width:24px;height:24px;fill:currentColor}
+nav button.on{color:var(--ink)}
+.sheet{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet[hidden]{display:none}
+.panel{background:var(--card);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto}
+.panel h3{margin:0 0 8px;font-size:18px}
+.panel .pl{min-height:52px}
+.panel .pl .cv{width:44px;height:44px}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:.25s;z-index:10;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.empty{color:var(--dim);font-size:14px;padding:18px 0;text-align:center}
+.spin{width:24px;height:24px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;margin:24px auto;animation:r 0.8s linear infinite}
+@keyframes r{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="logo"><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg></span><h1>我的音樂</h1></header>
+
+  <div class="vid"><div class="ev" id="ev">搜尋一首歌開始播放</div><div id="yt"></div></div>
+  <div class="now"><div><div class="t" id="nt">還沒有播放中的歌曲</div><div class="a" id="na">—</div></div><button class="ib sm off" id="favNow" aria-label="收藏"></button></div>
+  <div class="bar"><span id="tc">0:00</span><input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="播放進度"><span id="td">0:00</span></div>
+  <div class="ctl" id="ctl">
+    <button class="ib off" id="shuf" aria-label="隨機播放"></button>
+    <button class="ib" id="prev" aria-label="上一首"></button>
+    <button class="ib play" id="pp" aria-label="播放/暫停"></button>
+    <button class="ib" id="next" aria-label="下一首"></button>
+    <button class="ib off" id="rep" aria-label="重複播放"></button>
+  </div>
+
+  <section class="sec" id="v-search">
+    <h2>搜尋</h2>
+    <form class="sbox" id="sf"><input id="q" type="search" placeholder="歌名、歌手，或貼上 YouTube 網址" autocomplete="off" enterkeyhint="search"><button class="btn">搜尋</button></form>
+    <div class="seg" role="tablist"><button type="button" class="on" data-mode="song">歌曲</button><button type="button" data-mode="artist">歌手</button></div>
+    <div id="res"></div>
+  </section>
+
+  <section class="sec" id="v-queue" hidden>
+    <h2>播放佇列</h2>
+    <div class="acts"><button class="btn ghost" id="qsave">存成播放清單</button><button class="btn ghost" id="qclear">清空佇列</button></div>
+    <ul class="list" id="ql" data-ctx="queue"></ul>
+  </section>
+
+  <section class="sec" id="v-lib" hidden><div id="lib"></div></section>
+
+  <section class="sec" id="v-set" hidden>
+    <h2>設定</h2>
+    <label for="key" class="sub">YouTube Data API 金鑰（只存在這台手機上）</label>
+    <div class="sbox" style="margin-top:6px"><input id="key" class="field" type="password" placeholder="貼上 API 金鑰" autocomplete="off"><button class="btn" id="ksave">儲存</button></div>
+    <p class="sub" id="kst"></p>
+    <div class="note"><b>怎麼拿到金鑰（免費，約 5 分鐘）</b>
+      <ol>
+        <li>打開 <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>，建立一個專案</li>
+        <li>到「API 和服務 → 程式庫」，啟用 <b>YouTube Data API v3</b></li>
+        <li>到「憑證 → 建立憑證 → API 金鑰」，複製金鑰貼到上面</li>
+        <li>建議在金鑰設定裡限制成「網站」，只填你這個 App 的網址</li>
+      </ol>
+      <p style="margin:10px 0 0">免費額度每天大約可以搜尋 100 次。貼 YouTube 網址播放不用金鑰。</p>
+    </div>
+  </section>
+</div>
+
+<div class="mini" id="mini"><div><button class="rmain" id="miniGo"><span class="th" id="mth"></span><span class="rt"><b id="mt"></b><small id="ma"></small></span></button><button class="ib" id="mpp" aria-label="播放/暫停"></button><button class="ib" id="mnext" aria-label="下一首"></button></div></div>
+
+<nav><div>
+  <button data-tab="search" class="on"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>搜尋</button>
+  <button data-tab="queue"><svg viewBox="0 0 24 24"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/></svg>佇列</button>
+  <button data-tab="lib"><svg viewBox="0 0 24 24"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 5h-3v5.5a2.5 2.5 0 01-5 0 2.5 2.5 0 012.5-2.5c.57 0 1.08.19 1.5.51V5h4v2zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z"/></svg>我的清單</button>
+  <button data-tab="set"><svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>設定</button>
+</div></nav>
+
+<div class="sheet" id="sheet" hidden><div class="panel">
+  <h3>加入播放清單</h3>
+  <div id="sl"></div>
+  <form class="sbox" id="nlf" style="margin-top:10px"><input class="field" id="nln" placeholder="新清單名稱" maxlength="40"><button class="btn">建立</button></form>
+  <button class="btn ghost" id="sx" style="width:100%;margin-top:10px">取消</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const P={play:'M8 5v14l11-7z',pause:'M6 19h4V5H6v14zm8-14v14h4V5h-4z',next:'M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z',prev:'M6 6h2v12H6zm3.5 6l8.5 6V6z',
+shuf:'M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z',
+rep:'M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z',
+rep1:'M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4zm-4-2V9h-1l-2 1v1h1.5v4H13z',
+fav:'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
+unfav:'M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z',
+q:'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z',
+add:'M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z',
+rm:'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
+back:'M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z',
+list:'M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z'};
+const ic=n=>`<svg viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dec=s=>{const t=document.createElement('textarea');t.innerHTML=s||'';return t.value};
+const okId=id=>/^[\w-]{11}$/.test(id||'');
+const thumb=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const LS={get(k,d){try{const v=localStorage.getItem('ym_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ym_'+k,JSON.stringify(v))}catch(e){}}};
+
+let key=LS.get('key',''),queue=LS.get('queue',[]),idx=LS.get('idx',-1),shuffle=LS.get('shuffle',false),repeat=LS.get('repeat','off'),lists=LS.get('lists',{'收藏':[]});
+if(!lists['收藏'])lists['收藏']=[];
+let mode='song',results=[],resKind='song',resTitle='',openList=null,sheetTrack=null,player=null,ready=false,playing=false,dragging=false,history=[];
+const save=()=>{LS.set('queue',queue);LS.set('idx',idx);LS.set('shuffle',shuffle);LS.set('repeat',repeat);LS.set('lists',lists)};
+
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)};
+const cur=()=>queue[idx];
+const isFav=t=>t&&lists['收藏'].some(x=>x.id===t.id);
+
+function row(t,i,acts,on){
+  const a=acts.map(k=>{const n=k==='fav'?(isFav(t)?'fav':'unfav'):k;return `<button class="ib sm${k==='fav'&&isFav(t)?' on':''}" data-act="${k}" aria-label="${{q:'加入佇列',add:'加入清單',fav:'收藏',rm:'移除'}[k]}">${ic(n)}</button>`}).join('');
+  return `<li class="row${on?' cur':''}" data-i="${i}"><button class="rmain" data-act="go"><span class="th wide" style="background-image:url('${thumb(t.id)}')"></span><span class="rt"><b>${esc(t.title)}</b><small>${esc(t.ch)}</small></span></button>${a}</li>`;
+}
+
+/* ---------- player ---------- */
+window.onYouTubeIframeAPIReady=()=>{
+  player=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1},
+    events:{onReady:()=>{ready=true;if(cur()){player.cueVideoById(cur().id);$('#ev').hidden=true}},
+      onStateChange:e=>{playing=e.data===1;paint();
+        if(e.data===1){const t=cur(),d=player.getVideoData&&player.getVideoData();if(t&&d&&d.title&&t.title==='YouTube 影片'){t.title=d.title;t.ch=(d.author||'').replace(/ - Topic$/,'');save();renderAll()}}
+        if(e.data===0)next(true)},
+      onError:()=>{toast('這首不允許外部播放，跳下一首');setTimeout(()=>next(true),800)}}});
+};
+function playAt(i){
+  if(i<0||i>=queue.length)return;
+  if(idx>=0&&idx!==i)history.push(idx);
+  idx=i;save();$('#ev').hidden=true;
+  if(ready)player.loadVideoById(cur().id);
+  renderAll();
+}
+function next(auto){
+  if(!queue.length)return;
+  if(auto&&repeat==='one'){player.seekTo(0,true);player.playVideo();return}
+  let i;
+  if(shuffle&&queue.length>1){do{i=Math.floor(Math.random()*queue.length)}while(i===idx)}
+  else{i=idx+1;if(i>=queue.length){if(repeat==='all'||!auto)i=0;else{playing=false;paint();return}}}
+  playAt(i);
+}
+function prev(){
+  if(ready&&player.getCurrentTime&&player.getCurrentTime()>3){player.seekTo(0,true);return}
+  if(shuffle&&history.length){const h=history.pop();idx=h;save();if(ready)player.loadVideoById(cur().id);renderAll();return}
+  playAt(idx>0?idx-1:queue.length-1);
+}
+function toggle(){
+  if(!ready)return;
+  if(!cur()){toast('先搜尋一首歌');return}
+  playing?player.pauseVideo():player.playVideo();
+}
+function playNow(t){
+  const at=Math.min(idx+1,queue.length);queue.splice(at,0,{...t});playAt(at);
+}
+function enqueue(t){queue.push({...t});save();renderQueue();toast('已加入佇列');if(idx<0){idx=0;save();if(ready)player.cueVideoById(t.id);$('#ev').hidden=true;paint()}}
+function playList(arr,start){if(!arr.length)return;queue=arr.map(t=>({...t}));history=[];idx=-1;playAt(start||0)}
+function toggleFav(t){
+  const f=lists['收藏'],k=f.findIndex(x=>x.id===t.id);
+  if(k>=0){f.splice(k,1);toast('已從收藏移除')}else{f.unshift({id:t.id,title:t.title,ch:t.ch});toast('已加入收藏')}
+  save();renderAll();
+}
+
+setInterval(()=>{
+  if(!ready||dragging||!player.getDuration)return;
+  const d=player.getDuration()||0,c=player.getCurrentTime()||0;
+  $('#td').textContent=fmt(d);$('#tc').textContent=fmt(c);$('#seek').value=d?c/d*100:0;
+},500);
+const sk=$('#seek');
+sk.addEventListener('input',()=>{dragging=true;if(ready)$('#tc').textContent=fmt(sk.value/100*(player.getDuration()||0))});
+sk.addEventListener('change',()=>{if(ready)player.seekTo(sk.value/100*(player.getDuration()||0),true);dragging=false});
+
+function paint(){
+  const t=cur();
+  $('#nt').textContent=t?t.title:'還沒有播放中的歌曲';$('#na').textContent=t?t.ch:'—';
+  $('#mt').textContent=t?t.title:'';$('#ma').textContent=t?t.ch:'';
+  $('#mth').style.backgroundImage=t?`url('${thumb(t.id)}')`:'';
+  $('#pp').innerHTML=ic(playing?'pause':'play');$('#mpp').innerHTML=ic(playing?'pause':'play');
+  $('#prev').innerHTML=ic('prev');$('#next').innerHTML=ic('next');$('#mnext').innerHTML=ic('next');
+  $('#shuf').innerHTML=ic('shuf');$('#shuf').className='ib '+(shuffle?'on':'off');
+  $('#rep').innerHTML=ic(repeat==='one'?'rep1':'rep');$('#rep').className='ib '+(repeat==='off'?'off':'on');
+  const fv=isFav(t);$('#favNow').innerHTML=ic(fv?'fav':'unfav');$('#favNow').className='ib sm '+(fv?'on':'off');
+  $('#mini').dataset.has=t?'1':'';miniVis();
+}
+
+/* ---------- search ---------- */
+function parseUrl(s){
+  const m=s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);return m?m[1]:null;
+}
+async function api(params){
+  const p=new URLSearchParams({...params,key});
+  const r=await fetch('https://www.googleapis.com/youtube/v3/search?'+p);
+  const j=await r.json();
+  if(j.error){const reason=j.error.errors&&j.error.errors[0]&&j.error.errors[0].reason;
+    throw new Error(reason==='quotaExceeded'?'今天的免費搜尋額度用完了，明天會恢復。':reason==='keyInvalid'||j.error.code===400?'API 金鑰無效，請到「設定」檢查。':j.error.code===403?'金鑰沒有權限：確認已啟用 YouTube Data API v3，並檢查網址限制。':j.error.message)}
+  return j.items||[];
+}
+const toTrack=it=>({id:it.id.videoId,title:dec(it.snippet.title),ch:dec(it.snippet.channelTitle).replace(/ - Topic$/,'')});
+async function doSearch(q){
+  const id=parseUrl(q);
+  if(id){playNow({id,title:'YouTube 影片',ch:''});$('#q').value='';toast('開始播放');return}
+  if(!key){$('#res').innerHTML=`<div class="note"><b>還沒設定 API 金鑰</b><br>搜尋歌曲需要 YouTube API 金鑰，請到下方「設定」分頁填入。現在可以先貼 YouTube 網址播放。</div>`;return}
+  $('#res').innerHTML='<div class="spin"></div>';
+  try{
+    if(mode==='song'){
+      results=(await api({part:'snippet',type:'video',videoCategoryId:'10',videoEmbeddable:'true',maxResults:'25',q})).filter(it=>okId(it.id.videoId)).map(toTrack);
+      resKind='song';resTitle='';
+    }else{
+      results=(await api({part:'snippet',type:'channel',maxResults:'15',q})).map(it=>({cid:it.id.channelId,name:dec(it.snippet.title).replace(/ - Topic$/,''),img:it.snippet.thumbnails&&it.snippet.thumbnails.default&&it.snippet.thumbnails.default.url||''}));
+      resKind='artist';resTitle='';
+    }
+    renderRes();
+  }catch(e){$('#res').innerHTML=`<div class="note">${esc(e.message)}</div>`}
+}
+async function openArtist(a){
+  $('#res').innerHTML='<div class="spin"></div>';
+  try{
+    results=(await api({part:'snippet',type:'video',channelId:a.cid,order:'viewCount',videoEmbeddable:'true',maxResults:'30'})).filter(it=>okId(it.id.videoId)).map(toTrack);
+    resKind='song';resTitle=a.name;renderRes();
+  }catch(e){$('#res').innerHTML=`<div class="note">${esc(e.message)}</div>`}
+}
+function renderRes(){
+  const el=$('#res');
+  if(!results.length){el.innerHTML='<div class="empty">找不到結果，換個關鍵字試試</div>';return}
+  if(resKind==='artist'){
+    el.innerHTML='<ul class="list" data-ctx="artists">'+results.map((a,i)=>`<li class="row" data-i="${i}"><button class="rmain" data-act="go"><span class="th round" style="background-image:url('${esc(a.img)}')"></span><span class="rt"><b>${esc(a.name)}</b><small>歌手・頻道</small></span></button></li>`).join('')+'</ul>';
+    return;
+  }
+  const head=resTitle?`<div class="acts" style="align-items:center"><b style="flex:1;font-size:17px">${esc(resTitle)} 的熱門歌曲</b><button class="btn" data-all="1">全部播放</button></div>`:'';
+  el.innerHTML=head+'<ul class="list" data-ctx="res">'+results.map((t,i)=>row(t,i,['q','fav','add'],cur()&&cur().id===t.id)).join('')+'</ul>';
+}
+
+/* ---------- queue / library ---------- */
+function renderQueue(){
+  $('#ql').innerHTML=queue.length?queue.map((t,i)=>row(t,i,['rm'],i===idx)).join(''):'<li class="empty">佇列是空的，去搜尋加幾首歌吧</li>';
+}
+function renderLib(){
+  const el=$('#lib');
+  if(openList&&lists[openList]){
+    const arr=lists[openList];
+    el.innerHTML=`<h2><button class="ib sm" data-lib="back" aria-label="返回">${ic('back')}</button>${esc(openList)}</h2>
+    <p class="sub">${arr.length} 首歌</p>
+    <div class="acts"><button class="btn" data-lib="play">全部播放</button><button class="btn ghost" data-lib="shuf">隨機播放</button>${openList!=='收藏'?'<button class="btn ghost" data-lib="del">刪除清單</button>':''}</div>
+    <ul class="list" data-ctx="list">${arr.length?arr.map((t,i)=>row(t,i,['q','rm'],cur()&&cur().id===t.id)).join(''):'<li class="empty">這個清單還沒有歌</li>'}</ul>`;
+    return;
+  }
+  openList=null;
+  const names=Object.keys(lists).sort((a,b)=>a==='收藏'?-1:b==='收藏'?1:0);
+  el.innerHTML=`<h2>我的清單</h2>
+  <form class="sbox" id="mkl"><input class="field" id="mkn" placeholder="建立新播放清單" maxlength="40"><button class="btn">建立</button></form>
+  <div style="margin-top:8px">${names.map(n=>`<button class="pl" data-open="${esc(n)}"><span class="cv${n==='收藏'?' fav':''}">${ic(n==='收藏'?'fav':'list')}</span><span class="rt"><b>${esc(n)}</b><small>${lists[n].length} 首歌</small></span></button>`).join('')}</div>`;
+}
+function renderAll(){paint();renderQueue();renderLib();if(results.length)renderRes()}
+
+function openSheet(t){
+  sheetTrack=t;
+  $('#sl').innerHTML=Object.keys(lists).map(n=>`<button class="pl" data-to="${esc(n)}"><span class="cv${n==='收藏'?' fav':''}">${ic(n==='收藏'?'fav':'list')}</span><span class="rt"><b>${esc(n)}</b><small>${lists[n].length} 首歌</small></span></button>`).join('');
+  $('#sheet').hidden=false;
+}
+function addTo(n,t){
+  if(!lists[n])lists[n]=[];
+  if(lists[n].some(x=>x.id===t.id)){toast('已經在「'+n+'」裡了');return}
+  lists[n].push({id:t.id,title:t.title,ch:t.ch});save();renderAll();toast('已加入「'+n+'」');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');
+  if(b){
+    const li=b.closest('[data-i]'),ul=b.closest('[data-ctx]');if(!li||!ul)return;
+    const i=+li.dataset.i,ctx=ul.dataset.ctx,a=b.dataset.act;
+    if(ctx==='artists'){openArtist(results[i]);return}
+    const src=ctx==='res'?results:ctx==='queue'?queue:lists[openList];const t=src&&src[i];if(!t)return;
+    if(a==='go'){if(ctx==='res')playNow(t);else if(ctx==='queue')playAt(i);else playList(lists[openList],i)}
+    else if(a==='q')enqueue(t);
+    else if(a==='fav')toggleFav(t);
+    else if(a==='add')openSheet(t);
+    else if(a==='rm'){
+      if(ctx==='queue'){queue.splice(i,1);if(i<idx)idx--;else if(i===idx){if(!queue.length){idx=-1;if(ready)player.stopVideo();playing=false}else{idx=Math.min(idx,queue.length-1);if(ready)player.loadVideoById(cur().id)}}save();renderAll()}
+      else{lists[openList].splice(i,1);save();renderAll()}
+    }
+    return;
+  }
+  const all=e.target.closest('[data-all]');if(all){playList(results,0);return}
+  const op=e.target.closest('[data-open]');if(op){openList=op.dataset.open;renderLib();return}
+  const lb=e.target.closest('[data-lib]');
+  if(lb){const k=lb.dataset.lib,arr=lists[openList]||[];
+    if(k==='back'){openList=null;renderLib()}
+    else if(k==='play')playList(arr,0);
+    else if(k==='shuf'){shuffle=true;save();playList(arr,Math.floor(Math.random()*arr.length))}
+    else if(k==='del'){if(lb.dataset.sure){delete lists[openList];openList=null;save();renderLib();toast('清單已刪除')}else{lb.dataset.sure='1';lb.textContent='再按一次確認刪除'}}
+    return}
+  const to=e.target.closest('[data-to]');if(to&&sheetTrack){addTo(to.dataset.to,sheetTrack);$('#sheet').hidden=true;return}
+  const tab=e.target.closest('[data-tab]');
+  if(tab){for(const x of document.querySelectorAll('nav button'))x.classList.toggle('on',x===tab);
+    for(const v of ['search','queue','lib','set'])$('#v-'+v).hidden=v!==tab.dataset.tab;
+    $('#v-'+tab.dataset.tab).scrollIntoView({behavior:'smooth',block:'start'});return}
+  const sg=e.target.closest('[data-mode]');
+  if(sg){mode=sg.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.classList.toggle('on',x===sg);const q=$('#q').value.trim();if(q)doSearch(q)}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='sf'){const q=$('#q').value.trim();if(q){$('#q').blur();doSearch(q)}}
+  else if(e.target.id==='mkl'){const n=$('#mkn').value.trim();if(!n)return;if(lists[n]){toast('已經有這個名字');return}lists[n]=[];save();renderLib();toast('已建立「'+n+'」')}
+  else if(e.target.id==='nlf'){const n=$('#nln').value.trim();if(!n||!sheetTrack)return;$('#nln').value='';addTo(n,sheetTrack);$('#sheet').hidden=true}
+});
+$('#sx').onclick=()=>$('#sheet').hidden=true;
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').hidden=true});
+$('#pp').onclick=toggle;$('#mpp').onclick=toggle;
+$('#next').onclick=()=>next(false);$('#mnext').onclick=()=>next(false);$('#prev').onclick=prev;
+$('#shuf').onclick=()=>{shuffle=!shuffle;save();paint();toast(shuffle?'隨機播放：開':'隨機播放：關')};
+$('#rep').onclick=()=>{repeat={off:'all',all:'one',one:'off'}[repeat];save();paint();toast({off:'重複播放：關',all:'重複播放：全部',one:'重複播放：單曲'}[repeat])};
+$('#favNow').onclick=()=>{if(cur())toggleFav(cur())};
+$('#miniGo').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+$('#qclear').onclick=()=>{queue=[];idx=-1;history=[];if(ready)player.stopVideo();playing=false;save();renderAll()};
+$('#qsave').onclick=()=>{if(!queue.length){toast('佇列是空的');return}let n='我的清單 '+(Object.keys(lists).length);while(lists[n])n+='+';lists[n]=queue.map(t=>({id:t.id,title:t.title,ch:t.ch}));save();renderLib();toast('已存成「'+n+'」')};
+$('#key').value=key;$('#kst').textContent=key?'已設定金鑰 ✓':'尚未設定';
+$('#ksave').onclick=()=>{key=$('#key').value.trim();LS.set('key',key);$('#kst').textContent=key?'已設定金鑰 ✓':'尚未設定';toast(key?'金鑰已儲存':'金鑰已清除')};
+
+let ctlVisible=true;
+function miniVis(){$('#mini').classList.toggle('show',!ctlVisible&&!!$('#mini').dataset.has)}
+const io=new IntersectionObserver(es=>{ctlVisible=es[0].isIntersecting;miniVis()});io.observe($('#ctl'));
+
+if(cur())$('#ev').hidden=true;
+renderAll();
+}
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
