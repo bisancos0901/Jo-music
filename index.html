@@ -46,7 +46,9 @@ h2{font-size:20px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
 .sbox input,.field{flex:1;width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px}
 .btn{background:var(--acc);color:#fff;border-radius:12px;padding:0 18px;min-height:46px;font-weight:700;white-space:nowrap}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.seg{display:inline-flex;background:var(--card);border-radius:999px;padding:3px;margin:12px 0 4px}
+.seg{display:flex;width:max-content;max-width:100%;overflow-x:auto;background:var(--card);border-radius:999px;padding:3px;margin:12px 0 4px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;white-space:nowrap}
 .seg button{padding:8px 18px;border-radius:999px;color:var(--dim);font-size:15px;min-height:38px}
 .seg button.on{background:var(--ink);color:var(--bg);font-weight:700}
 ul.list{list-style:none;margin:10px 0 0;padding:0}
@@ -75,12 +77,38 @@ ul.list{list-style:none;margin:10px 0 0;padding:0}
 .mini .rmain{min-height:44px}
 .mini .th{width:40px;height:40px}
 nav{position:fixed;left:0;right:0;bottom:0;background:#0e0d12ee;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav div{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav div{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
 .lc{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 30% 20%,#ffb34766,transparent 60%),linear-gradient(135deg,#ff4d6a,#5b2bd6);color:#fff;text-align:center;padding:16px}
 .lc[hidden]{display:none}
 .lc svg{width:64px;height:64px;fill:#fff;opacity:.95}
 .lc span{font-size:13px;opacity:.9}
+.lyr{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.lyh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lyh b{font-size:15px}
+.lyh .sub{flex:1;margin:0;font-size:12px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:0 12px;min-height:34px;font-size:13px;color:var(--ink)}
+.chip[hidden]{display:none}
+.chip:disabled{opacity:.4}
+.lyb{position:relative;height:210px;overflow-y:auto;margin-top:8px;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);scrollbar-width:none}
+.lyb::-webkit-scrollbar{display:none}
+.lyi{padding:84px 0}
+.lyi p{margin:0;padding:6px 4px;text-align:center;color:var(--dim);font-size:17px;line-height:1.4;transition:color .25s,transform .25s}
+.lyi p.on{color:var(--ink);font-weight:700;transform:scale(1.08)}
+.lyi p.lye{font-size:14px}
+.lysync{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.lysync[hidden]{display:none}
+.lysync #lymark{flex:1;min-height:54px;font-size:17px}
+textarea.field{min-height:200px;resize:vertical;line-height:1.5;margin:10px 0;font-family:inherit}
+.ml{display:block;overflow:hidden;white-space:nowrap;font-size:12px;color:var(--acc2)}
+.ml:empty{display:none}
+.ml span{display:inline-block;padding-left:100%;animation:mq 9s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.ml span{animation:none;padding-left:0}.lyi p{transition:none}}
 .filebtn{display:inline-flex;align-items:center;justify-content:center}
+.th.rad{background-size:contain;background-repeat:no-repeat;background-color:#2b2834}
+.lc.hasc{background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;background-color:#111!important}
+.lc.hasc svg,.lc.hasc b,.lc.hasc span{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+#lq{margin-top:10px}
 .filebtn input{position:absolute;width:1px;height:1px;opacity:0}
 nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--dim);padding:8px 0 6px;min-height:58px}
 nav button svg{width:24px;height:24px;fill:currentColor}
@@ -103,7 +131,7 @@ nav button.on{color:var(--ink)}
 <div class="wrap">
   <header><span class="logo"><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg></span><h1>我的音樂</h1></header>
 
-  <div class="vid"><div class="ev" id="ev">搜尋一首歌開始播放</div><div id="yt"></div><div class="lc" id="lc" hidden><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg><b>本機音樂</b><span>可以鎖定螢幕、切到其他 App 繼續播放</span></div></div>
+  <div class="vid"><div class="ev" id="ev">搜尋一首歌開始播放</div><div id="yt"></div><div class="lc" id="lc" hidden><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg><b id="lcT">本機音樂</b><span id="lcS">可以鎖定螢幕、切到其他 App 繼續播放</span></div></div>
   <audio id="au" preload="auto" playsinline></audio>
   <div class="now"><div><div class="t" id="nt">還沒有播放中的歌曲</div><div class="a" id="na">—</div></div><button class="ib sm off" id="favNow" aria-label="收藏"></button></div>
   <div class="bar"><span id="tc">0:00</span><input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="播放進度"><span id="td">0:00</span></div>
@@ -113,6 +141,14 @@ nav button.on{color:var(--ink)}
     <button class="ib play" id="pp" aria-label="播放/暫停"></button>
     <button class="ib" id="next" aria-label="下一首"></button>
     <button class="ib off" id="rep" aria-label="重複播放"></button>
+  </div>
+  <div class="tools"><button class="chip" id="slp">睡眠定時：關</button></div>
+  <div class="lyr">
+    <div class="lyh"><b>歌詞</b><span class="sub" id="lys"></span>
+      <button class="chip" id="lyp" hidden>歌詞提早</button><button class="chip" id="lym" hidden>歌詞延後</button>
+      <button class="chip" id="lyedit">編輯歌詞</button></div>
+    <div class="lyb" id="lyb"><div class="lyi" id="lyi"></div></div>
+    <div class="lysync" id="lysync" hidden><button class="btn" id="lymark">標記這一行</button><button class="btn ghost" id="lyundo">退一行</button><button class="btn ghost" id="lydone">結束</button></div>
   </div>
 
   <section class="sec" id="v-search">
@@ -131,13 +167,24 @@ nav button.on{color:var(--ink)}
 
   <section class="sec" id="v-local" hidden>
     <h2>本機音樂</h2>
-    <p class="sub">播放你手機裡自己的音樂檔（mp3、m4a、aac、wav）。這些歌可以鎖屏、背景播放，鎖定畫面也能切歌。</p>
+    <p class="sub">播放你手機裡自己的音樂檔（mp3、m4a、aac、wav）。可以鎖屏、背景播放，鎖定畫面也能切歌。</p>
     <div class="acts" style="margin-top:12px">
       <label class="btn filebtn">＋ 加入音樂檔<input type="file" id="lf" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac" multiple></label>
       <button class="btn ghost" id="lplay">全部播放</button><button class="btn ghost" id="lshuf">隨機播放</button>
     </div>
-    <ul class="list" id="ll" data-ctx="local"></ul>
-    <div class="note">從 iPhone「檔案」App 選音樂檔，會複製一份存進這個 App，原本的檔案不受影響。YouTube 的歌受 YouTube 規定限制，離開畫面就會暫停。</div>
+    <input type="search" class="field" id="lq" placeholder="搜尋本機的歌名、歌手、專輯" autocomplete="off">
+    <div class="seg" id="lseg"><button type="button" data-lv="songs" class="on">歌曲</button><button type="button" data-lv="artists">歌手</button><button type="button" data-lv="albums">專輯</button><button type="button" data-lv="recent">最近播放</button><button type="button" data-lv="top">最常播放</button></div>
+    <div id="lview"></div>
+    <div class="note">從 iPhone「檔案」App 選音樂檔，會複製一份存進這個 App，原本的檔案不受影響。歌名、歌手、專輯和封面會從音樂檔自動讀取。</div>
+  </section>
+
+  <section class="sec" id="v-radio" hidden>
+    <h2>網路電台</h2>
+    <p class="sub">收聽電台官方的公開直播，可以鎖屏、背景播放。</p>
+    <form class="sbox" id="rf" style="margin-top:10px"><input id="rq" type="search" placeholder="搜尋電台名稱，例如：Hit FM、ICRT" autocomplete="off" enterkeyhint="search"><button class="btn">搜尋</button></form>
+    <div class="seg" id="rseg"><button type="button" data-rv="fav">我的電台</button><button type="button" data-rv="tw">台灣熱門</button><button type="button" data-rv="pop">流行音樂</button><button type="button" data-rv="jp">日本</button><button type="button" data-rv="kr">韓國</button></div>
+    <div id="rres"></div>
+    <div class="note">電台清單來自免費的 Radio Browser 公開目錄，只列出支援 HTTPS 的電台。電台播什麼就聽什麼，部分電台可能暫時無法連線。</div>
   </section>
 
   <section class="sec" id="v-set" hidden>
@@ -157,12 +204,13 @@ nav button.on{color:var(--ink)}
   </section>
 </div>
 
-<div class="mini" id="mini"><div><button class="rmain" id="miniGo"><span class="th" id="mth"></span><span class="rt"><b id="mt"></b><small id="ma"></small></span></button><button class="ib" id="mpp" aria-label="播放/暫停"></button><button class="ib" id="mnext" aria-label="下一首"></button></div></div>
+<div class="mini" id="mini"><div><button class="rmain" id="miniGo"><span class="th" id="mth"></span><span class="rt"><b id="mt"></b><small id="ma"></small><small class="ml" id="ml"></small></span></button><button class="ib" id="mpp" aria-label="播放/暫停"></button><button class="ib" id="mnext" aria-label="下一首"></button></div></div>
 
 <nav><div>
   <button data-tab="search" class="on"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>搜尋</button>
   <button data-tab="queue"><svg viewBox="0 0 24 24"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/></svg>佇列</button>
   <button data-tab="local"><svg viewBox="0 0 24 24"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm-3 15.5a2.5 2.5 0 11-1-2V7h3v2h-2v7.5z"/></svg>本機</button>
+  <button data-tab="radio"><svg viewBox="0 0 24 24"><path d="M3.24 6.15C2.51 6.43 2 7.17 2 8v12c0 1.1.89 2 2 2h16c1.11 0 2-.9 2-2V8c0-1.11-.89-2-2-2H8.3l8.26-3.34L15.88 1 3.24 6.15zM7 20c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm13-8h-2v-2h-2v2H4V8h16v4z"/></svg>電台</button>
   <button data-tab="lib"><svg viewBox="0 0 24 24"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 5h-3v5.5a2.5 2.5 0 01-5 0 2.5 2.5 0 012.5-2.5c.57 0 1.08.19 1.5.51V5h4v2zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z"/></svg>我的清單</button>
   <button data-tab="set"><svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>設定</button>
 </div></nav>
@@ -172,6 +220,13 @@ nav button.on{color:var(--ink)}
   <div id="sl"></div>
   <form class="sbox" id="nlf" style="margin-top:10px"><input class="field" id="nln" placeholder="新清單名稱" maxlength="40"><button class="btn">建立</button></form>
   <button class="btn ghost" id="sx" style="width:100%;margin-top:10px">取消</button>
+</div></div>
+<div class="sheet" id="lsheet" hidden><div class="panel">
+  <h3>編輯歌詞</h3>
+  <p class="sub">貼上歌詞，或匯入 .lrc 歌詞檔。有時間標記（例如 [00:12.34]）的歌詞會跟著音樂同步捲動；沒有時間標記的，可以按「邊聽邊對時」自己標。</p>
+  <textarea id="lyt" class="field" placeholder="在這裡貼上歌詞，一行一句"></textarea>
+  <div class="acts"><label class="btn ghost filebtn">匯入 .lrc 檔<input type="file" id="lyf" accept=".lrc,.txt,text/plain"></label><button class="btn ghost" id="lysyncstart">邊聽邊對時</button></div>
+  <div class="acts"><button class="btn" id="lysave">儲存</button><button class="btn ghost" id="lyclear">清空</button><button class="btn ghost" id="lyx">取消</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -188,14 +243,21 @@ q:'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z',
 add:'M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z',
 rm:'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
 back:'M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z',
-list:'M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z'};
+list:'M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z',
+person:'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
+album:'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm0-5.5c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z'};
 const ic=n=>`<svg viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dec=s=>{const t=document.createElement('textarea');t.innerHTML=s||'';return t.value};
 const okId=id=>/^[\w-]{11}$/.test(id||'');
 const isLocal=t=>!!t&&String(t.id).startsWith('local:');
 const LTH='data:image/svg+xml;base64,'+btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 45"><defs><linearGradient id="g"><stop stop-color="#ff4d6a"/><stop offset="1" stop-color="#5b2bd6"/></linearGradient></defs><rect width="80" height="45" fill="url(#g)"/><path d="M38 9v17.5a5 5 0 1 0 3 4.6V15h7V9z" fill="#fff"/></svg>');
-const thumb=t=>isLocal(t)?LTH:`https://i.ytimg.com/vi/${t.id}/mqdefault.jpg`;
+const isRadio=t=>!!t&&String(t.id).startsWith('radio:');
+const isAud=t=>isLocal(t)||isRadio(t);
+const RTH='data:image/svg+xml;base64,'+btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 45"><rect width="80" height="45" fill="#3a2f55"/><path transform="translate(28 10.5) scale(1)" d="M3.24 6.15C2.51 6.43 2 7.17 2 8v12c0 1.1.89 2 2 2h16c1.11 0 2-.9 2-2V8c0-1.11-.89-2-2-2H8.3l8.26-3.34L15.88 1 3.24 6.15zM7 20c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm13-8h-2v-2h-2v2H4V8h16v4z" fill="#fff"/></svg>');
+const cssUrl=u=>String(u||'').replace(/['"()\\\s<>]/g,c=>encodeURIComponent(c));
+let covers={};
+const thumb=t=>isLocal(t)?(covers[t.id]||LTH):isRadio(t)?(t.img||RTH):`https://i.ytimg.com/vi/${t.id}/mqdefault.jpg`;
 const au=document.getElementById('au');
 let localLib=[],urls={};
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -210,29 +272,35 @@ let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show
 const cur=()=>queue[idx];
 const isFav=t=>t&&lists['收藏'].some(x=>x.id===t.id);
 
-function row(t,i,acts,on){
-  const a=acts.map(k=>{const n=k==='fav'?(isFav(t)?'fav':'unfav'):k;return `<button class="ib sm${k==='fav'&&isFav(t)?' on':''}" data-act="${k}" aria-label="${{q:'加入佇列',add:'加入清單',fav:'收藏',rm:'移除'}[k]}">${ic(n)}</button>`}).join('');
-  return `<li class="row${on?' cur':''}" data-i="${i}"><button class="rmain" data-act="go"><span class="th wide" style="background-image:url('${thumb(t)}')"></span><span class="rt"><b>${esc(t.title)}</b><small>${esc(t.ch)}</small></span></button>${a}</li>`;
+function row(t,i,acts,on,extra){
+  const a=acts.map(k=>{const f=k==='fav'?isFav(t):k==='rfav'?isRFav(t):false,n=(k==='fav'||k==='rfav')?(f?'fav':'unfav'):k;return `<button class="ib sm${f?' on':''}" data-act="${k}" aria-label="${{q:'加入佇列',add:'加入清單',fav:'收藏',rfav:'收藏電台',rm:'移除'}[k]}">${ic(n)}</button>`}).join('');
+  const sub=[t.ch,t.album,extra].filter(Boolean).map(esc).join(' · ');
+  return `<li class="row${on?' cur':''}" data-i="${i}"><button class="rmain" data-act="go"><span class="th wide${isRadio(t)?' rad':''}" style="background-image:url('${cssUrl(thumb(t))}')"></span><span class="rt"><b>${esc(t.title)}</b><small>${sub}</small></span></button>${a}</li>`;
 }
+let rFav=LS.get('rfav',[]);
+const isRFav=t=>rFav.some(x=>x.id===t.id);
+let stats=LS.get('stats',{});
 
 /* ---------- player ---------- */
 window.onYouTubeIframeAPIReady=()=>{
   player=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1},
-    events:{onReady:()=>{ready=true;if(cur()&&!isLocal(cur())){player.cueVideoById(cur().id);$('#ev').hidden=true}},
-      onStateChange:e=>{if(isLocal(cur()))return;playing=e.data===1;paint();
+    events:{onReady:()=>{ready=true;if(cur()&&!isAud(cur())){player.cueVideoById(cur().id);$('#ev').hidden=true}},
+      onStateChange:e=>{if(isAud(cur()))return;playing=e.data===1;paint();
         if(e.data===1){const t=cur(),d=player.getVideoData&&player.getVideoData();if(t&&d&&d.title&&t.title==='YouTube 影片'){t.title=d.title;t.ch=(d.author||'').replace(/ - Topic$/,'');save();renderAll()}}
         if(e.data===0)next(true)},
-      onError:()=>{if(isLocal(cur()))return;toast('這首不允許外部播放，跳下一首');setTimeout(()=>next(true),800)}}});
+      onError:()=>{if(isAud(cur()))return;toast('這首不允許外部播放，跳下一首');setTimeout(()=>next(true),800)}}});
 };
 function load(){
   const t=cur();if(!t)return;
   $('#ev').hidden=true;
-  if(isLocal(t)){
+  if(isAud(t)){
     if(ready&&player.pauseVideo)player.pauseVideo();
-    const u=urls[t.id];
+    const u=isRadio(t)?t.url:urls[t.id];
     if(!u){toast('找不到這個音樂檔，跳下一首');setTimeout(()=>next(true),600);return}
     if(au.src!==u)au.src=u;
-    au.currentTime=0;const p=au.play();if(p&&p.catch)p.catch(()=>{});
+    if(!isRadio(t))au.currentTime=0;
+    const p=au.play();if(p&&p.catch)p.catch(()=>{});
+    if(isLocal(t)){stats[t.id]={n:((stats[t.id]||{}).n||0)+1,last:Date.now()};LS.set('stats',stats)}
   }else{
     au.pause();
     if(ready)player.loadVideoById(t.id);
@@ -246,14 +314,15 @@ function playAt(i){
 }
 function next(auto){
   if(!queue.length)return;
-  if(auto&&repeat==='one'){if(isLocal(cur())){au.currentTime=0;au.play()}else{player.seekTo(0,true);player.playVideo()}return}
+  if(auto&&sleepEnd){sleepEnd=false;sli=0;slpLabel();playing=false;paint();toast('睡眠定時到了，已停止播放');return}
+  if(auto&&repeat==='one'){if(isAud(cur())){au.currentTime=0;au.play()}else{player.seekTo(0,true);player.playVideo()}return}
   let i;
   if(shuffle&&queue.length>1){do{i=Math.floor(Math.random()*queue.length)}while(i===idx)}
   else{i=idx+1;if(i>=queue.length){if(repeat==='all'||!auto)i=0;else{playing=false;paint();return}}}
   playAt(i);
 }
 function prev(){
-  if(isLocal(cur())){if(au.currentTime>3){au.currentTime=0;return}}
+  if(isAud(cur())){if(au.currentTime>3){au.currentTime=0;return}}
   else if(ready&&player.getCurrentTime&&player.getCurrentTime()>3){player.seekTo(0,true);return}
   if(shuffle&&history.length){idx=history.pop();save();load();renderAll();return}
   playAt(idx>0?idx-1:queue.length-1);
@@ -261,19 +330,21 @@ function prev(){
 function toggle(){
   const t=cur();
   if(!t){toast('先選一首歌');return}
-  if(isLocal(t)){if(!au.src||!au.src.startsWith('blob:')){load();return}au.paused?au.play():au.pause();return}
+  if(isAud(t)){const want=isRadio(t)?t.url:urls[t.id];if(au.src!==want){load();return}au.paused?au.play():au.pause();return}
   if(!ready)return;
   playing?player.pauseVideo():player.playVideo();
 }
-au.addEventListener('play',()=>{if(isLocal(cur())){playing=true;paint()}});
-au.addEventListener('pause',()=>{if(isLocal(cur())){playing=false;paint()}});
-au.addEventListener('ended',()=>{if(isLocal(cur()))next(true)});
+au.addEventListener('play',()=>{if(isAud(cur())){playing=true;paint()}});
+au.addEventListener('pause',()=>{if(isAud(cur())){playing=false;paint()}});
+au.addEventListener('ended',()=>{if(isAud(cur()))next(true)});
+au.addEventListener('error',()=>{const t=cur();if(isRadio(t)&&au.src===t.url){playing=false;paint();toast('這個電台目前無法播放，換一台試試')}});
 function ms(){
   if(!('mediaSession' in navigator))return;
   const m=navigator.mediaSession,t=cur(),acts=['play','pause','nexttrack','previoustrack','seekto'];
-  if(isLocal(t)){
-    try{m.metadata=new MediaMetadata({title:t.title,artist:'本機音樂',album:'我的音樂',artwork:[{src:document.querySelector('link[rel=apple-touch-icon]').href,sizes:'180x180',type:'image/png'}]})}catch(e){}
-    const h={play:()=>au.play(),pause:()=>au.pause(),nexttrack:()=>next(false),previoustrack:prev,seekto:d=>{au.currentTime=d.seekTime}};
+  if(isAud(t)){
+    const art=isLocal(t)&&covers[t.id]?covers[t.id]:isRadio(t)&&t.img?t.img:document.querySelector('link[rel=apple-touch-icon]').href;
+    try{m.metadata=new MediaMetadata({title:t.title,artist:isRadio(t)?'網路電台':(t.ch||'本機音樂'),album:t.album||'我的音樂',artwork:[{src:art,sizes:'512x512'}]})}catch(e){}
+    const h={play:()=>au.play(),pause:()=>au.pause(),nexttrack:()=>next(false),previoustrack:prev,seekto:isRadio(t)?null:d=>{au.currentTime=d.seekTime}};
     for(const k of acts)try{m.setActionHandler(k,h[k])}catch(e){}
   }else{
     try{m.metadata=null}catch(e){}
@@ -287,28 +358,31 @@ function enqueue(t){queue.push({...t});save();renderQueue();toast('已加入佇�
 function playList(arr,start){if(!arr.length)return;queue=arr.map(t=>({...t}));history=[];idx=-1;playAt(start||0)}
 function toggleFav(t){
   const f=lists['收藏'],k=f.findIndex(x=>x.id===t.id);
-  if(k>=0){f.splice(k,1);toast('已從收藏移除')}else{f.unshift({id:t.id,title:t.title,ch:t.ch});toast('已加入收藏')}
+  if(k>=0){f.splice(k,1);toast('已從收藏移除')}else{f.unshift({...t});toast('已加入收藏')}
   save();renderAll();
 }
 
 setInterval(()=>{
   if(dragging)return;
   let d,c;
-  if(isLocal(cur())){d=au.duration||0;c=au.currentTime||0}
+  if(isAud(cur())){d=au.duration;c=au.currentTime||0;if(!isFinite(d)&&!isNaN(d)){$('#td').textContent='直播';$('#tc').textContent=fmt(c);$('#seek').value=0;return}d=d||0}
   else{if(!ready||!player.getDuration)return;d=player.getDuration()||0;c=player.getCurrentTime()||0}
   $('#td').textContent=fmt(d);$('#tc').textContent=fmt(c);$('#seek').value=d?c/d*100:0;
 },500);
 const sk=$('#seek');
-const dur=()=>isLocal(cur())?(au.duration||0):(ready&&player.getDuration?player.getDuration()||0:0);
+const dur=()=>isAud(cur())?(isFinite(au.duration)?au.duration:0):(ready&&player.getDuration?player.getDuration()||0:0);
 sk.addEventListener('input',()=>{dragging=true;$('#tc').textContent=fmt(sk.value/100*dur())});
-sk.addEventListener('change',()=>{const s=sk.value/100*dur();if(isLocal(cur()))au.currentTime=s;else if(ready)player.seekTo(s,true);dragging=false});
+sk.addEventListener('change',()=>{const s=sk.value/100*dur();if(isRadio(cur())){dragging=false;return}if(isAud(cur()))au.currentTime=s;else if(ready)player.seekTo(s,true);dragging=false});
 
 function paint(){
   const t=cur();
   $('#nt').textContent=t?t.title:'還沒有播放中的歌曲';$('#na').textContent=t?t.ch:'—';
   $('#mt').textContent=t?t.title:'';$('#ma').textContent=t?t.ch:'';
-  $('#mth').style.backgroundImage=t?`url('${thumb(t)}')`:'';
-  $('#lc').hidden=!isLocal(t);ms();
+  $('#mth').style.backgroundImage=t?`url('${cssUrl(thumb(t))}')`:'';
+  const lc=$('#lc'),cv=isLocal(t)?covers[t.id]:isRadio(t)?t.img:'';
+  lc.hidden=!isAud(t);lc.classList.toggle('hasc',!!cv);lc.style.backgroundImage=cv?`url('${cssUrl(cv)}')`:'';
+  $('#lcT').textContent=isRadio(t)?t.title:'本機音樂';$('#lcS').textContent=isRadio(t)?'網路電台直播・可以鎖屏、背景播放':'可以鎖定螢幕、切到其他 App 繼續播放';
+  ms();
   $('#pp').innerHTML=ic(playing?'pause':'play');$('#mpp').innerHTML=ic(playing?'pause':'play');
   $('#prev').innerHTML=ic('prev');$('#next').innerHTML=ic('next');$('#mnext').innerHTML=ic('next');
   $('#shuf').innerHTML=ic('shuf');$('#shuf').className='ib '+(shuffle?'on':'off');
@@ -389,7 +463,7 @@ function openSheet(t){
 function addTo(n,t){
   if(!lists[n])lists[n]=[];
   if(lists[n].some(x=>x.id===t.id)){toast('已經在「'+n+'」裡了');return}
-  lists[n].push({id:t.id,title:t.title,ch:t.ch});save();renderAll();toast('已加入「'+n+'」');
+  lists[n].push({...t});save();renderAll();toast('已加入「'+n+'」');
 }
 
 /* ---------- events ---------- */
@@ -399,9 +473,10 @@ document.addEventListener('click',e=>{
     const li=b.closest('[data-i]'),ul=b.closest('[data-ctx]');if(!li||!ul)return;
     const i=+li.dataset.i,ctx=ul.dataset.ctx,a=b.dataset.act;
     if(ctx==='artists'){openArtist(results[i]);return}
-    const src=ctx==='res'?results:ctx==='queue'?queue:ctx==='local'?localLib:lists[openList];const t=src&&src[i];if(!t)return;
+    const src=ctx==='res'?results:ctx==='queue'?queue:ctx==='local'?lvList:ctx==='radio'?rList:lists[openList];const t=src&&src[i];if(!t)return;
     if(a==='go'){if(ctx==='res')playNow(t);else if(ctx==='queue')playAt(i);else playList(src,i)}
-    else if(a==='rm'&&ctx==='local'){delLocal(t);return}
+    else if(a==='rfav'){toggleRFav(t);return}
+    else if(a==='rm'&&ctx==='local'){if(!b.dataset.sure){b.dataset.sure='1';b.classList.add('on');toast('再按一次，從 App 移除這首');setTimeout(()=>{delete b.dataset.sure;b.classList.remove('on')},3000);return}delLocal(t);return}
     else if(a==='q')enqueue(t);
     else if(a==='fav')toggleFav(t);
     else if(a==='add')openSheet(t);
@@ -412,6 +487,11 @@ document.addEventListener('click',e=>{
     return;
   }
   const all=e.target.closest('[data-all]');if(all){playList(results,0);return}
+  const gp=e.target.closest('[data-grp]');if(gp){lgrp=gp.dataset.grp;renderLocal();return}
+  if(e.target.closest('#lgback')){lgrp=null;renderLocal();return}
+  const la=e.target.closest('[data-lall]');if(la){playList(lvList,0);return}
+  const lvb=e.target.closest('[data-lv]');if(lvb){lv=lvb.dataset.lv;lgrp=null;renderLocal();return}
+  const rvb=e.target.closest('[data-rv]');if(rvb){showRv(rvb.dataset.rv);return}
   const op=e.target.closest('[data-open]');if(op){openList=op.dataset.open;renderLib();return}
   const lb=e.target.closest('[data-lib]');
   if(lb){const k=lb.dataset.lib,arr=lists[openList]||[];
@@ -423,7 +503,8 @@ document.addEventListener('click',e=>{
   const to=e.target.closest('[data-to]');if(to&&sheetTrack){addTo(to.dataset.to,sheetTrack);$('#sheet').hidden=true;return}
   const tab=e.target.closest('[data-tab]');
   if(tab){for(const x of document.querySelectorAll('nav button'))x.classList.toggle('on',x===tab);
-    for(const v of ['search','queue','local','lib','set'])$('#v-'+v).hidden=v!==tab.dataset.tab;
+    for(const v of ['search','queue','local','radio','lib','set'])$('#v-'+v).hidden=v!==tab.dataset.tab;
+    if(tab.dataset.tab==='radio'&&!radioInit){radioInit=true;showRv(rFav.length?'fav':'tw')}
     $('#v-'+tab.dataset.tab).scrollIntoView({behavior:'smooth',block:'start'});return}
   const sg=e.target.closest('[data-mode]');
   if(sg){mode=sg.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.classList.toggle('on',x===sg);const q=$('#q').value.trim();if(q)doSearch(q)}
@@ -431,6 +512,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{
   e.preventDefault();
   if(e.target.id==='sf'){const q=$('#q').value.trim();if(q){$('#q').blur();doSearch(q)}}
+  else if(e.target.id==='rf'){const q=$('#rq').value.trim();if(q){$('#rq').blur();rv='search';for(const x of document.querySelectorAll('#rseg button'))x.classList.remove('on');loadRadio({name:q})}}
   else if(e.target.id==='mkl'){const n=$('#mkn').value.trim();if(!n)return;if(lists[n]){toast('已經有這個名字');return}lists[n]=[];save();renderLib();toast('已建立「'+n+'」')}
   else if(e.target.id==='nlf'){const n=$('#nln').value.trim();if(!n||!sheetTrack)return;$('#nln').value='';addTo(n,sheetTrack);$('#sheet').hidden=true}
 });
@@ -448,40 +530,185 @@ $('#qclear').onclick=()=>{queue=[];idx=-1;history=[];stopAll();save();renderAll(
 /* ---------- local music (IndexedDB) ---------- */
 const DB=new Promise((res,rej)=>{try{const r=indexedDB.open('ymusic',1);r.onupgradeneeded=()=>r.result.createObjectStore('songs',{keyPath:'k'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
 const tx=(mode,fn)=>DB.then(db=>new Promise((res,rej)=>{const t=db.transaction('songs',mode),q=fn(t.objectStore('songs'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}));
+let lv='songs',lgrp=null,lvList=[];
 function renderLocal(){
-  $('#ll').innerHTML=localLib.length?localLib.map((t,i)=>row(t,i,['q','add','rm'],cur()&&cur().id===t.id)).join(''):'<li class="empty">還沒有音樂檔，按「加入音樂檔」從「檔案」選歌</li>';
+  const q=($('#lq').value||'').trim().toLowerCase(),el=$('#lview');
+  for(const x of document.querySelectorAll('#lseg button'))x.classList.toggle('on',x.dataset.lv===lv);
+  if(!localLib.length){lvList=[];el.innerHTML='<div class="empty">還沒有音樂檔，按「＋ 加入音樂檔」從「檔案」選歌</div>';return}
+  const match=t=>!q||[t.title,t.ch,t.album].some(s=>String(s||'').toLowerCase().includes(q));
+  const gkey=lv==='artists'?'ch':'album',gname=t=>t[gkey]||(lv==='artists'?'未知歌手':'未知專輯');
+  let arr=localLib.filter(match),head='';
+  if((lv==='artists'||lv==='albums')&&!lgrp){
+    const g={};for(const t of arr)(g[gname(t)]=g[gname(t)]||[]).push(t);
+    const names=Object.keys(g).sort((x,y)=>x.localeCompare(y,'zh-Hant'));lvList=[];
+    el.innerHTML=names.length?names.map(n=>{const c=g[n].map(t=>covers[t.id]).find(Boolean);return `<button class="pl" data-grp="${esc(n)}"><span class="cv"${c?` style="background:center/cover no-repeat url('${cssUrl(c)}')"`:''}>${c?'':ic(lv==='artists'?'person':'album')}</span><span class="rt"><b>${esc(n)}</b><small>${g[n].length} 首歌</small></span></button>`}).join(''):'<div class="empty">沒有符合的結果</div>';
+    return;
+  }
+  if(lgrp){arr=arr.filter(t=>gname(t)===lgrp).sort((x,y)=>x.title.localeCompare(y.title,'zh-Hant'));head=`<h2 style="margin-top:12px"><button class="ib sm" id="lgback" aria-label="返回">${ic('back')}</button>${esc(lgrp)}</h2><div class="acts"><button class="btn" data-lall="1">全部播放</button></div>`}
+  else if(lv==='recent')arr=arr.filter(t=>stats[t.id]).sort((x,y)=>stats[y.id].last-stats[x.id].last).slice(0,50);
+  else if(lv==='top')arr=arr.filter(t=>stats[t.id]).sort((x,y)=>stats[y.id].n-stats[x.id].n).slice(0,50);
+  else arr=arr.slice().sort((x,y)=>x.title.localeCompare(y.title,'zh-Hant'));
+  lvList=arr;
+  el.innerHTML=head+(arr.length?`<ul class="list" data-ctx="local">${arr.map((t,i)=>row(t,i,['q','add','rm'],cur()&&cur().id===t.id,lv==='top'?`播放 ${stats[t.id].n} 次`:'')).join('')}</ul>`:`<div class="empty">${lv==='recent'||lv==='top'?'還沒有播放紀錄':'沒有符合的結果'}</div>`);
 }
+$('#lq').addEventListener('input',()=>renderLocal());
+const readTags=f=>new Promise(res=>{
+  if(!window.jsmediatags)return res({});
+  const done=setTimeout(()=>res({}),8000);
+  try{window.jsmediatags.read(f,{onSuccess:r=>{clearTimeout(done);const g=r.tags||{};let cover=null;
+    try{if(g.picture&&g.picture.data)cover=new Blob([new Uint8Array(g.picture.data)],{type:g.picture.format||'image/jpeg'})}catch(e){}
+    res({title:g.title,artist:g.artist,album:g.album,cover})},onError:()=>{clearTimeout(done);res({})}})}catch(e){clearTimeout(done);res({})}
+});
 async function loadLocal(){
   try{
     const all=(await tx('readonly',s=>s.getAll()))||[];
     all.sort((a,b)=>a.added-b.added);
-    for(const r of all){const id='local:'+r.k;urls[id]=URL.createObjectURL(r.blob)}
-    localLib=all.map(r=>({id:'local:'+r.k,title:r.title,ch:'本機音樂'}));
+    for(const r of all){const id='local:'+r.k;urls[id]=URL.createObjectURL(r.blob);if(r.cover)covers[id]=URL.createObjectURL(r.cover)}
+    localLib=all.map(r=>({id:'local:'+r.k,title:r.title,ch:r.artist||'未知歌手',album:r.album||''}));
+    for(const q of queue){const m=localLib.find(x=>x.id===q.id);if(m)Object.assign(q,m)}
   }catch(e){toast('無法讀取本機音樂')}
   renderLocal();
-  if(isLocal(cur())&&urls[cur().id]){au.src=urls[cur().id];$('#ev').hidden=true}
+  if(isAud(cur())&&urls[cur().id]){au.src=urls[cur().id];$('#ev').hidden=true}
   paint();
 }
 $('#lf').addEventListener('change',async e=>{
   const files=[...e.target.files];e.target.value='';if(!files.length)return;
   toast('正在加入 '+files.length+' 首…');let n=0;
   for(const [i,f] of files.entries()){
-    const k=Date.now()+'_'+i,title=f.name.replace(/\.[^.]+$/,'');
-    try{await tx('readwrite',s=>s.put({k,title,blob:f,added:Date.now()+i}));const id='local:'+k;urls[id]=URL.createObjectURL(f);localLib.push({id,title,ch:'本機音樂'});n++}
+    const k=Date.now()+'_'+i,tg=await readTags(f),title=String(tg.title||'').trim()||f.name.replace(/\.[^.]+$/,'');
+    const rec={k,title,artist:String(tg.artist||'').trim(),album:String(tg.album||'').trim(),cover:tg.cover||null,blob:f,added:Date.now()+i};
+    try{await tx('readwrite',s=>s.put(rec));const id='local:'+k;urls[id]=URL.createObjectURL(f);if(rec.cover)covers[id]=URL.createObjectURL(rec.cover);localLib.push({id,title,ch:rec.artist||'未知歌手',album:rec.album});n++}
     catch(err){toast('手機空間不足或無法儲存：'+title);break}
   }
   renderLocal();if(n)toast('已加入 '+n+' 首');
 });
 async function delLocal(t){
   try{await tx('readwrite',s=>s.delete(t.id.slice(6)))}catch(e){}
-  if(urls[t.id])URL.revokeObjectURL(urls[t.id]);delete urls[t.id];
+  if(urls[t.id])URL.revokeObjectURL(urls[t.id]);delete urls[t.id];if(covers[t.id])URL.revokeObjectURL(covers[t.id]);delete covers[t.id];
   localLib=localLib.filter(x=>x.id!==t.id);renderLocal();toast('已從 App 移除（原檔不受影響）');
 }
-$('#lplay').onclick=()=>{if(!localLib.length){toast('還沒有音樂檔');return}playList(localLib,0)};
+$('#lplay').onclick=()=>{const a=lvList.length?lvList:localLib;if(!a.length){toast('還沒有音樂檔');return}playList(a,0)};
 $('#lshuf').onclick=()=>{if(!localLib.length){toast('還沒有音樂檔');return}shuffle=true;save();playList(localLib,Math.floor(Math.random()*localLib.length))};
-$('#qsave').onclick=()=>{if(!queue.length){toast('佇列是空的');return}let n='我的清單 '+(Object.keys(lists).length);while(lists[n])n+='+';lists[n]=queue.map(t=>({id:t.id,title:t.title,ch:t.ch}));save();renderLib();toast('已存成「'+n+'」')};
+$('#qsave').onclick=()=>{if(!queue.length){toast('佇列是空的');return}let n='我的清單 '+(Object.keys(lists).length);while(lists[n])n+='+';lists[n]=queue.map(t=>({...t}));save();renderLib();toast('已存成「'+n+'」')};
 $('#key').value=key;$('#kst').textContent=key?'已設定金鑰 ✓':'尚未設定';
 $('#ksave').onclick=()=>{key=$('#key').value.trim();LS.set('key',key);$('#kst').textContent=key?'已設定金鑰 ✓':'尚未設定';toast(key?'金鑰已儲存':'金鑰已清除')};
+
+/* ---------- radio ---------- */
+const RB=['https://de1.api.radio-browser.info','https://de2.api.radio-browser.info','https://fi1.api.radio-browser.info','https://nl1.api.radio-browser.info'];
+const httpsUrl=u=>{try{const x=new URL(String(u||'').trim());return x.protocol==='https:'?x.href:''}catch(e){return''}};
+let rv='fav',rList=[],radioInit=false;
+async function rb(params){
+  const p=new URLSearchParams({hidebroken:'true',order:'clickcount',reverse:'true',limit:'150',...params});
+  for(const h of RB){try{const r=await fetch(h+'/json/stations/search?'+p);if(r.ok)return await r.json()}catch(e){}}
+  throw new Error('電台目錄暫時連不上，稍後再試');
+}
+const toStation=s=>{const url=httpsUrl(s.url_resolved||s.url);if(!url||!s.stationuuid)return null;
+  return {id:'radio:'+String(s.stationuuid).replace(/[^\w-]/g,''),title:String(s.name||'電台').trim().slice(0,80),ch:'網路電台'+(s.state?' · '+String(s.state).slice(0,30):''),url,img:httpsUrl(s.favicon)}};
+async function loadRadio(params){
+  $('#rres').innerHTML='<div class="spin"></div>';
+  try{const seen=new Set();rList=(await rb(params)).map(toStation).filter(s=>{if(!s)return false;const k=s.title.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,60);renderRadio()}
+  catch(e){rList=[];$('#rres').innerHTML=`<div class="note">${esc(e.message)}</div>`}
+}
+function renderRadio(){
+  const el=$('#rres');
+  if(!rList.length){el.innerHTML=`<div class="empty">${rv==='fav'?'還沒有收藏的電台，到「台灣熱門」挑幾台按愛心':'找不到電台，換個關鍵字試試'}</div>`;return}
+  el.innerHTML='<ul class="list" data-ctx="radio">'+rList.map((t,i)=>row(t,i,['rfav','add'],cur()&&cur().id===t.id)).join('')+'</ul>';
+}
+function showRv(v){
+  rv=v;for(const x of document.querySelectorAll('#rseg button'))x.classList.toggle('on',x.dataset.rv===v);
+  if(v==='fav'){rList=rFav.slice();renderRadio()}
+  else loadRadio({tw:{countrycode:'TW'},pop:{tag:'pop'},jp:{countrycode:'JP'},kr:{countrycode:'KR'}}[v]);
+}
+function toggleRFav(t){
+  const k=rFav.findIndex(x=>x.id===t.id);
+  if(k>=0){rFav.splice(k,1);toast('已從我的電台移除')}else{rFav.push({...t});toast('已加入我的電台')}
+  LS.set('rfav',rFav);if(rv==='fav')rList=rFav.slice();renderRadio();
+}
+
+/* ---------- sleep timer ---------- */
+const SL=[0,15,30,45,60,'end'];let sli=0,sleepAt=0,sleepEnd=false;
+function slpLabel(){const v=SL[sli];$('#slp').textContent=v===0?'睡眠定時：關':v==='end'?'睡眠定時：這首播完':`睡眠定時：剩 ${Math.max(1,Math.ceil((sleepAt-Date.now())/60000))} 分鐘`;$('#slp').style.color=v===0?'':'var(--acc)'}
+$('#slp').onclick=()=>{sli=(sli+1)%SL.length;const v=SL[sli];sleepEnd=v==='end';sleepAt=typeof v==='number'&&v?Date.now()+v*60000:0;slpLabel();toast(v===0?'睡眠定時已關閉':v==='end'?'這首播完就停止':`${v} 分鐘後停止播放`)};
+function checkSleep(){if(!sleepAt)return;if(Date.now()>=sleepAt){sleepAt=0;sli=0;au.pause();if(ready&&player.pauseVideo)player.pauseVideo();slpLabel();toast('睡眠定時到了，已暫停')}else slpLabel()}
+setInterval(checkSleep,5000);au.addEventListener('timeupdate',checkSleep);
+
+/* ---------- lyrics ---------- */
+const reduceMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lyrMap=LS.get('lyr',{}),lyOff=LS.get('lyoff',{}),lyLines=[],lyTimed=false,lyCur=-1,lyFor=undefined,syncing=false,syncLines=[],syncIdx=0,syncTimes=[];
+function parseLrc(txt){
+  const out=[];let timed=false;
+  for(const raw of String(txt||'').split(/\r?\n/)){
+    const tags=[...raw.matchAll(/\[(\d{1,3}):(\d{1,2}(?:[.:]\d{1,3})?)\]/g)];
+    const text=raw.replace(/\[[^\]]*\]/g,'').trim();
+    if(tags.length){timed=true;for(const m of tags)out.push({t:+m[1]*60+parseFloat(m[2].replace(':','.')),text})}
+    else if(text&&!/^\[[a-z]+:/i.test(raw.trim()))out.push({t:null,text});
+  }
+  return timed?{timed:true,lines:out.filter(l=>l.t!==null).sort((a,b)=>a.t-b.t)}:{timed:false,lines:out};
+}
+const ct=()=>isAud(cur())?(au.currentTime||0):(ready&&player.getCurrentTime?player.getCurrentTime()||0:0);
+function lyStatus(){
+  const o=lyOff[lyFor]||0;
+  $('#lys').textContent=!lyLines.length?'':lyTimed?('同步捲動'+(o?`（${o>0?'提早':'延後'} ${Math.abs(o)} 秒）`:'')):'依播放進度捲動（約略）';
+  $('#lyp').hidden=$('#lym').hidden=!lyTimed||!lyLines.length;
+}
+function renderLyr(){
+  const t=cur();lyFor=t?t.id:null;lyCur=-1;
+  const p=parseLrc(t&&lyrMap[t.id]);lyLines=p.lines;lyTimed=p.timed;
+  $('#lyedit').disabled=!t;$('#ml').innerHTML='';
+  if(!t)$('#lyi').innerHTML='<p class="lye">播放歌曲後可以加入歌詞</p>';
+  else if(!lyLines.length)$('#lyi').innerHTML='<p class="lye">這首還沒有歌詞，按「編輯歌詞」貼上</p>';
+  else $('#lyi').innerHTML=lyLines.map((l,i)=>`<p data-l="${i}">${esc(l.text)||'♪'}</p>`).join('');
+  $('#lyb').scrollTop=0;lyStatus();
+}
+function focusLine(i){
+  const box=$('#lyb');
+  for(const p of box.querySelectorAll('p.on'))p.classList.remove('on');
+  const el=box.querySelector(`p[data-l="${i}"]`);
+  if(el){el.classList.add('on');box.scrollTo({top:el.offsetTop-box.clientHeight/2+el.offsetHeight/2,behavior:reduceMo?'auto':'smooth'})}
+  return el;
+}
+function setLine(i){
+  lyCur=i;const el=focusLine(i);
+  $('#ml').innerHTML=el?`<span>${esc(lyLines[i].text||'♪')}</span>`:'';
+}
+setInterval(()=>{
+  const t=cur(),id=t?t.id:null;
+  if(id!==lyFor){if(syncing){syncing=false;$('#lysync').hidden=true}renderLyr()}
+  if(!lyLines.length||syncing)return;
+  const c=ct()+(lyOff[lyFor]||0);let i=-1;
+  if(lyTimed){for(let k=0;k<lyLines.length;k++){if(lyLines[k].t<=c)i=k;else break}}
+  else{const d=dur();i=d?Math.min(lyLines.length-1,Math.floor(c/d*lyLines.length)):0}
+  if(i!==lyCur)setLine(i);
+},200);
+const shiftOff=d=>{const v=Math.round(((lyOff[lyFor]||0)+d)*10)/10;if(v)lyOff[lyFor]=v;else delete lyOff[lyFor];LS.set('lyoff',lyOff);lyCur=-2;lyStatus()};
+$('#lyp').onclick=()=>shiftOff(0.5);$('#lym').onclick=()=>shiftOff(-0.5);
+$('#lyedit').onclick=()=>{const t=cur();if(!t)return;$('#lyt').value=lyrMap[t.id]||'';$('#lsheet').hidden=false};
+$('#lyx').onclick=()=>$('#lsheet').hidden=true;
+$('#lsheet').addEventListener('click',e=>{if(e.target.id==='lsheet')$('#lsheet').hidden=true});
+$('#lyclear').onclick=()=>{$('#lyt').value=''};
+$('#lysave').onclick=()=>{const t=cur();if(!t)return;const v=$('#lyt').value.trim();if(v)lyrMap[t.id]=v;else delete lyrMap[t.id];LS.set('lyr',lyrMap);$('#lsheet').hidden=true;renderLyr();toast(v?'歌詞已儲存':'歌詞已清除')};
+$('#lyf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{$('#lyt').value=await f.text();toast('已匯入，記得按「儲存」')}catch(err){toast('無法讀取這個檔案')}});
+$('#lysyncstart').onclick=()=>{
+  const t=cur(),lines=$('#lyt').value.split(/\r?\n/).map(s=>s.replace(/\[[^\]]*\]/g,'').trim()).filter(Boolean);
+  if(!t||!lines.length){toast('先貼上歌詞');return}
+  syncLines=lines;syncIdx=0;syncTimes=[];syncing=true;$('#lsheet').hidden=true;$('#ml').innerHTML='';
+  $('#lyi').innerHTML=lines.map((s,i)=>`<p data-l="${i}">${esc(s)}</p>`).join('');$('#lyb').scrollTop=0;
+  $('#lysync').hidden=false;$('#lys').textContent='對時中：唱到亮起的那一行時，按「標記這一行」';$('#lyp').hidden=$('#lym').hidden=true;
+  focusLine(0);
+  if(isAud(t)){if(!isRadio(t))au.currentTime=0;au.play()}else if(ready){player.seekTo(0,true);player.playVideo()}
+};
+$('#lymark').onclick=()=>{if(!syncing)return;syncTimes[syncIdx]=ct();syncIdx++;if(syncIdx>=syncLines.length)finishSync();else focusLine(syncIdx)};
+$('#lyundo').onclick=()=>{if(syncing&&syncIdx>0){syncIdx--;syncTimes.length=syncIdx;focusLine(syncIdx)}};
+$('#lydone').onclick=()=>finishSync();
+function finishSync(){
+  syncing=false;$('#lysync').hidden=true;const t=cur();
+  if(t&&syncTimes.length){
+    const f=s=>`[${String(Math.floor(s/60)).padStart(2,'0')}:${(s%60).toFixed(2).padStart(5,'0')}]`;
+    lyrMap[t.id]=syncLines.map((s,i)=>(syncTimes[i]!=null?f(syncTimes[i]):'')+s).join('\n');LS.set('lyr',lyrMap);
+    toast(syncTimes.length<syncLines.length?'已儲存（沒標到的行不會顯示）':'對時完成，已儲存');
+  }
+  lyFor=undefined;renderLyr();
+}
 
 let ctlVisible=true;
 function miniVis(){$('#mini').classList.toggle('show',!ctlVisible&&!!$('#mini').dataset.has)}
@@ -492,6 +719,7 @@ renderAll();
 loadLocal();
 }
 </script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
